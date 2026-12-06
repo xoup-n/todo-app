@@ -1,0 +1,23 @@
+doctype html
+html(lang="uk")
+  head
+    meta(charset="utf-8")
+    title Список справ
+  body
+    h1 Список справ
+
+    form(action="/add" method="POST")
+      input(type="text" name="title" placeholder="Нова справа")
+      button(type="submit") Додати
+
+    if error
+      p(style="color: red")= error
+
+    ul
+      each task, index in tasks
+        li
+          span= task
+          form(action=`/delete/${index}` method="POST" style="display: inline; margin-left: 10px")
+            button(type="submit") Видалити
+      else
+        li Справ поки немає
